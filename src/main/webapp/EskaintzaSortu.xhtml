@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market · Eskaintza sortu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form enctype="multipart/form-data" styleClass="card">
+
+            <!-- Goiburua -->
+            <div class="card-header">
+                <h1>Eskaintza sortu</h1>
+                <p>Sartu datu guztiak zure eskaintza argitaratzeko.</p>
+            </div>
+
+            <!-- Mezuak -->
+            <h:messages id="mezuak" styleClass="messages"
+                        infoClass="msg msg-info" warnClass="msg msg-warn"
+                        errorClass="msg msg-error" layout="list"/>
+
+            <!-- Aldagai bilketa -->
+            <div class="form-grid">
+
+                <div class="field full">
+                    <h:outputLabel for="tituloa" value="Tituloa"/>
+                    <h:inputText id="tituloa" styleClass="form-control"
+                                 value="#{EskaintzaSortu.tituloa}"/>
+                </div>
+
+                <div class="field full">
+                    <h:outputLabel for="deskripzioa" value="Deskripzioa"/>
+                    <h:inputText id="deskripzioa" styleClass="form-control"
+                                 value="#{EskaintzaSortu.deskripzioa}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="prezioa" value="Prezioa"/>
+                    <h:inputText id="prezioa" styleClass="form-control"
+                                 value="#{EskaintzaSortu.prezioa}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="zerrenda" value="Egoera"/>
+                    <h:selectOneMenu id="zerrenda" styleClass="form-control"
+                                     value="#{EskaintzaSortu.egoera}"
+                                     converter="EgoeraMotaConverter">
+                        <f:selectItems value="#{EskaintzaSortu.egoerak}"/>
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="data" value="Argitalpen eguna"/>
+                    <p:datePicker id="data" styleClass="w-full" inputStyleClass="form-control"
+                                  value="#{EskaintzaSortu.data}" yearNavigator="true"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="argazkia" value="Argazkia"/>
+                    <h:inputFile id="argazkia" styleClass="form-control"
+                                 value="#{EskaintzaSortu.uploadedFile}"/>
+                </div>
+
+            </div>
+
+            <!-- Ekintzak -->
+            <div class="card-footer">
+                <h:button value="Atzera" outcome="SalerGUI"
+                          styleClass="btn btn-secondary"/>
+                <h:commandButton value="Sortu eskaintza"
+                                 action="#{EskaintzaSortu.gorde}"
+                                 styleClass="btn btn-primary"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+
+</f:view>
+</ui:composition>
+
+</html>

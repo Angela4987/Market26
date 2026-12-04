@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Erregistratu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Goiko barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form styleClass="card">
+
+            <!-- Goiburua -->
+            <div class="card-header">
+                <h1>Erregistratu</h1>
+                <p>Sortu zure kontua eta hasi eskaintzak argitaratzen.</p>
+            </div>
+
+            <!-- Mezuak -->
+            <h:messages id="mezuak" styleClass="messages"
+                        infoClass="msg msg-info" warnClass="msg msg-warn"
+                        errorClass="msg msg-error" layout="list"/>
+
+            <!-- Campos -->
+            <div class="form-grid">
+
+                <div class="field">
+                    <h:outputLabel for="izena" value="Izena"/>
+                    <h:inputText id="izena" styleClass="form-control"
+                                 value="#{UserSession.izena}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="abizena" value="Abizena"/>
+                    <h:inputText id="abizena" styleClass="form-control"
+                                 value="#{UserSession.abizena}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="data" value="Jaiotze data"/>
+                    <p:datePicker id="data" styleClass="w-full" inputStyleClass="form-control"
+                                  value="#{UserSession.jaiotzeData}" yearNavigator="true"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="emaila" value="Emaila"/>
+                    <h:inputText id="emaila" styleClass="form-control"
+                                 value="#{UserSession.emaila}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="pas1" value="Pasahitza"/>
+                    <h:inputSecret id="pas1" styleClass="form-control"
+                                   value="#{UserSession.pasahitza1}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="pas2" value="Konfirmatu pasahitza"/>
+                    <h:inputSecret id="pas2" styleClass="form-control"
+                                   value="#{UserSession.pasahitza2}"/>
+                </div>
+
+            </div>
+
+            <!-- Akzioak -->
+            <div class="card-footer">
+                <h:button value="Atzera" outcome="ApplicationLauncher"
+                          styleClass="btn btn-secondary"/>
+                <h:commandButton id="Erregistratu" value="Erregistratu"
+                                 action="#{UserSession.erregistratu}"
+                                 styleClass="btn btn-primary"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+
+</f:view>
+</ui:composition>
+</html>

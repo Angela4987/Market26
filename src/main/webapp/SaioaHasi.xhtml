@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Saioa hasi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+            <h:button value="Erregistratu" outcome="Erregistratu" styleClass="btn btn-ghost"/>
+        </div>
+    </header>
+
+    <main class="page page-center">
+
+        <h:form styleClass="card card-narrow">
+
+            <!-- Cabecera -->
+            <div class="card-header">
+                <h1>Saioa hasi</h1>
+                <p>Sartu zure datuak zure kontura sartzeko.</p>
+            </div>
+
+            <!-- Mensajes -->
+            <h:messages id="mezuak" styleClass="messages"
+                        infoClass="msg msg-info" warnClass="msg msg-warn"
+                        errorClass="msg msg-error" layout="list"/>
+
+            <!-- Campos -->
+            <div class="form-grid single">
+
+                <div class="field">
+                    <h:outputLabel for="email" value="Emaila"/>
+                    <h:inputText id="email" styleClass="form-control"
+                                 value="#{UserSession.emaila}"/>
+                </div>
+
+                <div class="field">
+                    <h:outputLabel for="pas" value="Pasahitza"/>
+                    <h:inputSecret id="pas" styleClass="form-control"
+                                   value="#{UserSession.pasahitza1}"/>
+                </div>
+
+            </div>
+
+            <!-- Acciones -->
+            <div class="card-footer">
+                <h:button value="Atzera" outcome="ApplicationLauncher"
+                          styleClass="btn btn-secondary"/>
+                <h:commandButton id="SaioaHasi" value="Saioa hasi"
+                                 action="#{UserSession.saioaHasi}"
+                                 styleClass="btn btn-primary"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+
+</f:view>
+</ui:composition>
+</html>

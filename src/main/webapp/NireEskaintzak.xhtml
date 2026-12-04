@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Nire eskaintzak</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form styleClass="card card-wide">
+
+            <!-- Goiburua -->
+            <div class="card-header">
+                <h1>Kudeatu zure eskaintzak</h1>
+                <p>Ikusi eta ezabatu zuk argitaratutako eskaintzak.</p>
+            </div>
+
+            <div class="card-body">
+
+                <div class="results-container">
+
+                    <div class="results-header">
+                        <h2>Zure eskaintzak</h2>
+                    </div>
+
+                    <p:dataTable value="#{NireEskaintzak.eskaintzak}" var="e"
+                                 rendered="#{not empty NireEskaintzak.eskaintzak}"
+                                 styleClass="market-table"
+								 selection="#{NireEskaintzak.hautatutakoEskaintza}"
+								 selectionMode="single"
+								 rowKey="#{e.title}"
+                                 columnClasses="col-title,col-price,col-date">
+                    <p:ajax event="rowSelect" listener="#{NireEskaintzak.onEventSelect}" />
+
+                        <p:column>
+                            <f:facet name="header">Titulua</f:facet>
+                            <h:outputText value="#{e.title}"/>
+                        </p:column>
+
+                        <p:column>
+                            <f:facet name="header">Prezioa</f:facet>
+                            <h:outputText value="#{e.price} €"/>
+                        </p:column>
+
+                        <p:column>
+                            <f:facet name="header">Argitaratze data</f:facet>
+                            <h:outputText value="#{e.publicationDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy"
+                                                   timeZone="Europe/Madrid"/>
+                            </h:outputText>
+                        </p:column>
+
+                    </p:dataTable>
+
+                    <!-- Eskaintzarik gabe -->
+                    <h:panelGroup layout="block" styleClass="empty-results"
+                                  rendered="#{empty NireEskaintzak.eskaintzak}">
+                        <span class="empty-icon">⌕</span>
+                        <h3>Oraindik ez duzu eskaintzarik</h3>
+                        <p>Sortu zure lehen eskaintza hemen ikusteko.</p>
+                    </h:panelGroup>
+
+                </div>
+
+            </div>
+
+            <!-- Ekintzak -->
+            <div class="card-footer split">
+                <h:button value="← Atzera" outcome="SalerGUI"
+                          styleClass="btn btn-secondary"/>
+                <h:commandButton value="Ezabatu"
+                                 action="#{NireEskaintzak.ezabatu}"
+                                 onclick="return confirm('Ziur zaude ezabatu nahi duzula?');"
+                                 styleClass="btn btn-danger"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+</f:view>
+</ui:composition>
+</html>

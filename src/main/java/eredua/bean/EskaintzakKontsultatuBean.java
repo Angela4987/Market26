@@ -1,0 +1,71 @@
+package eredua.bean;
+import java.io.Serializable;
+import java.util.List;
+
+import org.primefaces.event.SelectEvent;
+
+import businessLogic.BLFacade;
+import domain.Sale;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+
+@Named("EskaintzakKontsultatu")
+@SessionScoped
+public class EskaintzakKontsultatuBean implements Serializable {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private BLFacade facadeBL=FacadeBean.getBusinessLogic();
+	private String desc;
+	private List<Sale> eskaintzak;
+	private Sale hautatutakoEskaintza;
+	
+	public BLFacade getFacadeBL() {
+		return facadeBL;
+	}
+
+	public void setFacadeBL(BLFacade facadeBL) {
+		this.facadeBL = facadeBL;
+	}
+
+	public String getDesc() {
+		return desc;
+	}
+
+	public void setDesc(String desc) {
+		this.desc = desc;
+	}
+
+	public void  eskaintzakLortu() {
+		setEskaintzak(facadeBL.getSales(desc));
+		}
+		
+	
+
+	public List<Sale> getEskaintzak() {
+		return eskaintzak;
+	}
+
+	public void setEskaintzak(List<Sale> eskaintzak) {
+		this.eskaintzak = eskaintzak;
+	}
+
+	public Sale getHautatutakoEskaintza() {
+		return hautatutakoEskaintza;
+	}
+
+	public void setHautatutakoEskaintza(Sale hautatutakoEskaintza) {
+		this.hautatutakoEskaintza = hautatutakoEskaintza;
+	}
+	public void onEventSelect(SelectEvent event) { 
+		this.hautatutakoEskaintza=(Sale)event.getObject();  
+		// Egia esan, selection="#{login.mota}" atributuarekin ere lortzen da 
+}
+	
+	public String erakutsiXehetasunak(Sale eskaintza) {
+	    this.hautatutakoEskaintza = eskaintza;
+	    return "Xehetasunak?faces-redirect=true";
+	}
+
+}

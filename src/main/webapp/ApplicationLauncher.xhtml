@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Nabigatzaile barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+            <nav class="topbar-actions">
+                <h:button value="Saioa hasi" outcome="SaioaHasi" styleClass="btn btn-ghost"/>
+                <h:button value="Erregistratu" outcome="Erregistratu" styleClass="btn btn-primary btn-sm"/>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <!-- Hasiera -->
+        <section class="hero">
+            <span class="hero-badge">Eskaintzen plaza</span>
+            <h1>Erosi eta saldu, <span class="accent">errazago</span></h1>
+            <p class="hero-text">
+                Aurkitu zure hurrengo eskaintza edo argitaratu zurea minutu gutxitan.
+            </p>
+            <div class="hero-actions">
+                <h:button value="Erregistratu" outcome="Erregistratu" styleClass="btn btn-primary btn-lg"/>
+                <h:button value="Saioa hasi" outcome="SaioaHasi" styleClass="btn btn-secondary btn-lg"/>
+            </div>
+        </section>
+
+        <!-- Funtzionalitateak -->
+        <section class="features">
+            <div class="feature">
+                <span class="feature-icon">1</span>
+                <h3>Argitaratu azkar</h3>
+                <p>Sortu zure eskaintza izenburuarekin, prezioarekin eta argazkiarekin.</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">2</span>
+                <h3>Bilatu erraz</h3>
+                <p>Aurkitu eskaintzak eta ikusi haien xehetasun guztiak.</p>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">3</span>
+                <h3>Kudeatu zure kontua</h3>
+                <p>Zure eskaintza guztiak leku bakarrean.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>© Market</span>
+    </footer>
+
+</h:body>
+
+</f:view>
+</ui:composition>
+</html>

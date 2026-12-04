@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Hasiera</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!--Goiko barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+            <h:button value="Itxi saioa" outcome="ApplicationLauncher"
+                      styleClass="btn btn-ghost"/>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <div class="page-head">
+            <h1>Ongi etorri</h1>
+            <p>Zer egin nahi duzu gaur?</p>
+        </div>
+
+        <!-- Ekintzak -->
+        <div class="actions-grid">
+
+            <h:link outcome="EskaintzaSortu" styleClass="action-card">
+                <h:outputText value="+" styleClass="action-icon"/>
+                <h:outputText value="Eskaintza sortu" styleClass="action-title"/>
+                <h:outputText value="Argitaratu eskaintza berri bat." styleClass="action-text"/>
+                <h:outputText value="Hasi →" styleClass="action-arrow"/>
+            </h:link>
+
+            <h:link outcome="EskaintzakKontsultatu" styleClass="action-card">
+                <h:outputText value="⌕" styleClass="action-icon"/>
+                <h:outputText value="Eskaintzak kontsultatu" styleClass="action-title"/>
+                <h:outputText value="Bilatu eta ikusi Market-eko eskaintzak." styleClass="action-text"/>
+                <h:outputText value="Ikusi →" styleClass="action-arrow"/>
+            </h:link>
+
+            <h:link outcome="NireEskaintzak" styleClass="action-card">
+                <h:outputText value="≡" styleClass="action-icon"/>
+                <h:outputText value="Nire eskaintzak" styleClass="action-title"/>
+                <h:outputText value="Kudeatu zuk argitaratutakoak." styleClass="action-text"/>
+                <h:outputText value="Kudeatu →" styleClass="action-arrow"/>
+            </h:link>
+
+        </div>
+
+    </main>
+
+</h:body>
+</f:view>
+</ui:composition>
+</html>
