@@ -37,7 +37,7 @@ public class UserSessionBean implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	public String getIzena() {
-		return izena;
+		return seller.getName();
 	}
 
 
@@ -175,8 +175,12 @@ public class UserSessionBean implements Serializable{
 	}
 	
 	public Seller removeSellerSale(String title, String desc) {
-		System.out.println("UsserBeanera iritsi");
 		return db.removeSellerSale(seller.getEmail(), title, desc);
+	}
+	
+	public String removeSeller() {
+		 db.removeSeller(seller.getEmail());
+		 return "ApplicationLauncher?faces-redirect=true";
 	}
 	
 

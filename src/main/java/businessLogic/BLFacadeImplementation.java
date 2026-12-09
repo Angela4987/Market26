@@ -20,6 +20,7 @@ import java.awt.image.BufferedImage;
 import java.awt.Image;
 import javax.imageio.ImageIO;
 import java.io.IOException;
+import java.io.InputStream;
 
 
 /**
@@ -140,6 +141,22 @@ public class BLFacadeImplementation  implements BLFacade {
 		dbManager.open();
 		System.out.println("facadera iritsi");
 		Seller s= dbManager.removeSellerSale(email,title,desc);
+		dbManager.close();
+		return s;
+	}
+
+	@Override
+	public String saveImage(InputStream inputStream, String submittedFileName) throws IOException {
+		dbManager.open();
+		String s= dbManager.saveImage(inputStream,submittedFileName);
+		dbManager.close();
+		return s;
+	}
+	
+	@Override
+	public Seller removeSeller(String email) {
+		dbManager.open();
+		Seller s = dbManager.removeSeller(email);
 		dbManager.close();
 		return s;
 	}

@@ -32,7 +32,24 @@ public class HibernateDataAccess {
 	private  EntityManagerFactory emf;
     private static final int baseSize = 160;
 
-	private static final String basePath="src/main/resources/images/";
+    public static final String basePath =
+            System.getProperty("user.home") + "/market-images/";
+
+    public String saveImage(java.io.InputStream in, String originalName) throws IOException {
+        java.nio.file.Path dir = java.nio.file.Paths.get(basePath);
+        java.nio.file.Files.createDirectories(dir);
+
+        String ext = "";
+        int i = originalName.lastIndexOf('.');
+        if (i >= 0) ext = originalName.substring(i).toLowerCase();
+        if (!ext.matches("\\.(jpg|jpeg|png|gif|webp)")) {
+            throw new IOException("Formatu baliogabea");
+        }
+
+        String name = java.util.UUID.randomUUID() + ext;   //  izen errepikatuak ekidin
+        java.nio.file.Files.copy(in, dir.resolve(name));
+        return name;                                       // Sale.filen gordetzen dena
+    }
 
 
      public HibernateDataAccess()  {
@@ -235,7 +252,7 @@ public Seller createSeller(String name, String surname, String email, Date birth
 				throw new SaleAlreadyExistException(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist"));
 			}
 
-			Seller seller = new Seller(email, name, pasw1);
+			Seller seller = new Seller(email, name, surname, birthday, pasw1);
 			db.persist(seller);
 
 			db.getTransaction().commit();
@@ -294,7 +311,26 @@ public Seller createSeller(String name, String surname, String email, Date birth
 		return s;
 
 		
-	}	
+	}
+
+
+	public Seller removeSeller(String email) {
+		System.out.println(">> DataAccess: removeSeller=> email="+email);
+		
+	
+			
+			db.getTransaction().begin();
+			
+			Seller s = db.find(Seller.class, email);
+			
+			db.remove(s); 
+				
+			db.getTransaction().commit();
+			
+			return s;
+			
+		}
+	
 	
 	}
 	

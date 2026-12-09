@@ -355,6 +355,22 @@ form:not(.card) input[type="button"]:hover {
 .btn-sm { min-height: 36px; padding: 0 16px; }
 .btn-lg { min-height: 50px; padding: 0 30px; font-size: 15px; }
 
+/* Botón redondo solo con icono (perfil de usuario) */
+.btn-icon {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    font-size: 17px;
+    line-height: 1;
+}
+
+.btn-icon:hover {
+    background: var(--orange);
+    color: #fff;
+}
 /* ==============================
    BARRA DE ACCIONES INFERIOR
    ============================== */
@@ -729,6 +745,27 @@ div.ui-datepicker,
 
 /* Pie con acciones a los dos lados: "Atzera" a la izquierda, resto a la derecha */
 .card-footer.split { justify-content: space-between; }
+/* Datos de solo lectura (perfil) */
+.field-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text-light);
+}
+
+.field-value {
+    min-height: 44px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    background: #FBF9F7;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;   /* emails largos no rompen la tarjeta */
+}
 
 /* ==============================
    PANEL PRINCIPAL (SALERGUI)

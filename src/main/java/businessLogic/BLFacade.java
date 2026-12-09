@@ -1,6 +1,8 @@
 package businessLogic;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Date;
 import java.util.List;
 
@@ -74,6 +76,12 @@ public interface BLFacade  {
 
 
 	 public Seller removeSellerSale(String email, String title, String desc);
+
+
+	 public String saveImage(InputStream inputStream, String submittedFileName) throws IOException;
+
+
+	 public Seller removeSeller(String email);
 	
 
 	

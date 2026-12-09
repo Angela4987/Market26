@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Profila</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market3.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Goiko barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form styleClass="card">
+
+            <div class="card-header">
+                <h1>Nire profila</h1>
+                <p>Zure kontuaren datuak.</p>
+            </div>
+
+            <!-- Datuak -->
+            <div class="form-grid">
+
+                <div class="field">
+                    <span class="field-label">Izena</span>
+                    <h:outputText value="#{UserSession.seller.name}" styleClass="field-value"/>
+                </div>
+
+                <div class="field">
+                    <span class="field-label">Abizena</span>
+                    <h:outputText value="#{UserSession.seller.surname}" styleClass="field-value"/>
+                </div>
+
+                <div class="field">
+                    <span class="field-label">Jaiotze data</span>
+                    <h:outputText value="#{UserSession.seller.birthday}" styleClass="field-value">
+                        <f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid"/>
+                    </h:outputText>
+                </div>
+
+                <div class="field">
+                    <span class="field-label">Emaila</span>
+                    <h:outputText value="#{UserSession.seller.email}" styleClass="field-value"/>
+                </div>
+
+            </div>
+
+            <!-- Akzioak -->
+            <div class="card-footer split">
+                <h:button value="Atzera" outcome="SalerGUI"
+                          styleClass="btn btn-secondary"/>
+                <h:commandButton value="Erabiltzailea ezabatu"
+                                 action="#{UserSession.removeSeller}"
+                                 onclick="return confirm('Ziur zaude kontua ezabatu nahi duzula?');"
+                                 styleClass="btn btn-danger"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+
+</f:view>
+</ui:composition>
+</html>

@@ -10,6 +10,7 @@ import java.util.Date;
 import java.util.List;
 
 import businessLogic.BLFacade;
+import dataAccess.HibernateDataAccess;
 import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -38,7 +39,7 @@ public class EskaintzaSortuBean implements Serializable {
 	private File argazkia;
 	private static List<EgoeraMota> egoerak =new ArrayList<EgoeraMota>();
 	private BLFacade facadeBL=FacadeBean.getBusinessLogic(); 
-	private Part uploadedFile;
+	private transient Part uploadedFile;   // Part no es Serializable, por eso transient
 	@Inject
 	private UserSessionBean us;
 	
@@ -105,57 +106,43 @@ public class EskaintzaSortuBean implements Serializable {
 	public void setEgoerak(List<EgoeraMota> egoerak) {
 		EskaintzaSortuBean.egoerak = egoerak;
 	}
-	public void argazkiaKudeatu() throws IOException {
-
-	    String fileName = uploadedFile.getSubmittedFileName();
-
-	    File directorio = new File(
-	        "src/main/webapp/images"
-	    );
-
-	    directorio.mkdirs();
-
-	    File file = new File(directorio, fileName);
-
-	    Files.copy(
-	        uploadedFile.getInputStream(),
-	        file.toPath(),
-	        StandardCopyOption.REPLACE_EXISTING
-	    );
-
-	    argazkia = file;
-	}
 	
+
+	public void argazkiaKudeatu() throws IOException {
+	    String gordeIzena = facadeBL.saveImage(
+	            uploadedFile.getInputStream(),
+	            uploadedFile.getSubmittedFileName());
+
+	    // Solo el nombre (ej. "a1b2c3.jpg"), no una ruta completa
+	    argazkia = new File(gordeIzena);
+	}
+
 	public void gorde() {
-		
-		try{
-			 if(uploadedFile != null) {
-		            argazkiaKudeatu();
-		        }
-			 System.out.println("uploadedFile = " + uploadedFile);
-			 System.out.println("argazkia = " + argazkia);
-			 System.out.println("Existe = " + argazkia.exists());
-			 System.out.println("Tamano = " + argazkia.length());
-			 System.out.println("Ruta = " + argazkia.getAbsolutePath());
-			Sale eskaintza =facadeBL.createSale(tituloa, deskripzioa, egoera.getKodea(), prezioa, data, us.getEmaila(), argazkia);
-			System.out.println(eskaintza);
-			FacesContext.getCurrentInstance().addMessage(null,  
-			new FacesMessage("Eskaintza sortuta")); 
-		}catch (MustBeLaterThanTodayException e1) {
-			FacesContext.getCurrentInstance().addMessage(null,  
-			new FacesMessage("Data gaur baino lehenagokoa da")); 
-		}catch (ParamNullException e2) {
-			FacesContext.getCurrentInstance().addMessage(null,  
-			new FacesMessage("Datuak falta dira"));
-		}catch (SaleAlreadyExistException e3) {
-			FacesContext.getCurrentInstance().addMessage(null,  
-			new FacesMessage("Eskaintza hori jada sortua dago"));
-		}catch (Exception e) {
-			FacesContext.getCurrentInstance().addMessage(null,  
-			new FacesMessage("Eskaintza ezin da sortu"));
-			e.printStackTrace();;
-		}
-		
+	    try {
+	        argazkia = null;   // evita reutilizar la imagen de un envío anterior
+	        if (uploadedFile != null && uploadedFile.getSize() > 0) {
+	            argazkiaKudeatu();
+	        }
+
+	        Sale eskaintza = facadeBL.createSale(tituloa, deskripzioa, egoera.getKodea(),
+	                prezioa, data, us.getEmaila(), argazkia);
+
+	        FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage("Eskaintza sortuta"));
+	    } catch (MustBeLaterThanTodayException e1) {
+	        FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage("Data gaur baino lehenagokoa da"));
+	    } catch (ParamNullException e2) {
+	        FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage("Datuak falta dira"));
+	    } catch (SaleAlreadyExistException e3) {
+	        FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage("Eskaintza hori jada sortua dago"));
+	    } catch (Exception e) {
+	        FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage("Eskaintza ezin da sortu"));
+	        e.printStackTrace();
+	    }
 	}
 	public File getArgazkia() {
 		return argazkia;

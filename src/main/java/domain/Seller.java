@@ -22,7 +22,9 @@ public class Seller implements Serializable {
 	@Id 
 	private String email;
 	private String name; 
+	private String surname;
 	private String pasahitza;
+	private Date birthday;
 	@OneToMany(mappedBy = "seller",
 	           fetch = FetchType.EAGER,
 	           cascade = CascadeType.ALL,
@@ -30,7 +32,27 @@ public class Seller implements Serializable {
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
-		super();
+		
+	}
+	
+	public Seller(String email, String name, String surname, Date birthday, String pasw1) {
+		this.email = email;
+		this.name = name;
+		this.surname = surname;
+		this.birthday = birthday;
+		this.setPasahitza(pasw1);
+	}
+
+	public Date getBirthday() {
+		return birthday;
+	}
+
+	public void setBirthday(Date birthday) {
+		this.birthday = birthday;
+	}
+
+	public void setSurname(String surname) {
+		this.surname = surname;
 	}
 
 	public Seller(String email, String name, String pasahitza) {
@@ -150,6 +172,10 @@ public class Seller implements Serializable {
 
 	public void setPasahitza(String pasahitza) {
 		this.pasahitza = pasahitza;
+	}
+
+	public String getSurname() {
+		return surname;
 	}
 	
 	
