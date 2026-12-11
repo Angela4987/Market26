@@ -39,7 +39,7 @@ public class EskaintzaSortuBean implements Serializable {
 	private File argazkia;
 	private static List<EgoeraMota> egoerak =new ArrayList<EgoeraMota>();
 	private BLFacade facadeBL=FacadeBean.getBusinessLogic(); 
-	private transient Part uploadedFile;   // Part no es Serializable, por eso transient
+	private transient Part uploadedFile;   
 	@Inject
 	private UserSessionBean us;
 	
@@ -95,6 +95,7 @@ public class EskaintzaSortuBean implements Serializable {
 	public void setDbfacadeBL(BLFacade facadeBL) {
 		this.facadeBL = facadeBL;
 	}
+	//Egoera mota guztiak adierazten ditu, identifikatzaile numeriko eta String batekin.
 	public List<EgoeraMota> getEgoerak() {
 		egoerak = new ArrayList<EgoeraMota>(); 
 		egoerak.add(new EgoeraMota(0, "Berria")); 
@@ -107,19 +108,20 @@ public class EskaintzaSortuBean implements Serializable {
 		EskaintzaSortuBean.egoerak = egoerak;
 	}
 	
-
+	//Argazkiarentzat argazkia datu basean gorde eta lortutako identifikatzailearekin file berri bat sortzen da.
 	public void argazkiaKudeatu() throws IOException {
 	    String gordeIzena = facadeBL.saveImage(
 	            uploadedFile.getInputStream(),
 	            uploadedFile.getSubmittedFileName());
 
-	    // Solo el nombre (ej. "a1b2c3.jpg"), no una ruta completa
+
 	    argazkia = new File(gordeIzena);
 	}
 
+	//Eskaintza gorde, beharrezko exception-ak adierazten ditu.
 	public void gorde() {
 	    try {
-	        argazkia = null;   // evita reutilizar la imagen de un envío anterior
+	        argazkia = null;  
 	        if (uploadedFile != null && uploadedFile.getSize() > 0) {
 	            argazkiaKudeatu();
 	        }
@@ -160,7 +162,7 @@ public class EskaintzaSortuBean implements Serializable {
 		return serialVersionUID;
 	}
 
-
+	//Aukeratutako egoera lortu
 	public static EgoeraMota getObject(String mota) { 
 		for (EgoeraMota m: egoerak){ 
 		if (mota.equals(m.getEgoeraMota()))  

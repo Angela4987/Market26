@@ -37,6 +37,7 @@ public class EskaintzakKontsultatuBean implements Serializable {
 		this.desc = desc;
 	}
 
+	//Deskripzioa duten eskaintzak lortu
 	public void  eskaintzakLortu() {
 		setEskaintzak(facadeBL.getSales(desc));
 		}
@@ -59,6 +60,7 @@ public class EskaintzakKontsultatuBean implements Serializable {
 		this.hautatutakoEskaintza = hautatutakoEskaintza;
 	}
 	
+	//Egoeren itzultzailea
 	public String egoeraText(Integer status) {
 	    switch (status) {
 	        case 0:

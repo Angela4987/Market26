@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | dataEskaintzakBilatu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Goiko barra  -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form styleClass="card card-wide">
+
+            <!-- Burukoa -->
+            <div class="card-header">
+                <h1>Eskaintzak ikusi</h1>
+                <p>Data erabiliz bilaketa egin ezazu.</p>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Bilatzailea -->
+                <div class="search-container">
+                    <p:datePicker id="data" styleClass="w-full" inputStyleClass="form-control"
+                                  value="#{DataEskaintzakBilatu.data}" yearNavigator="true"/>
+
+                    <h:commandButton id="bilatu" value="Bilatu"
+                                     action="#{DataEskaintzakBilatu.eskaintzakLortu}"
+                                     styleClass="btn btn-primary"/>
+                </div>
+
+                <!-- Emaitzak -->
+                <div class="results-container">
+
+                    <div class="results-header">
+                        <h2>Emaitzak</h2>
+                        <p>Market-eko eskaintzak</p>
+                    </div>
+
+                    <p:dataTable value="#{DataEskaintzakBilatu.eskaintzak}" var="e"
+                                 rendered="#{not empty DataEskaintzakBilatu.eskaintzak}"
+                                 selection="#{DataEskaintzakBilatu.hautatutakoEskaintza}"
+								 selectionMode="single"
+								 rowKey="#{e.title}"
+                                 styleClass="market-table"
+                                 columnClasses="col-title,col-price,col-date,col-action">
+                       <p:ajax event="rowSelect" listener="#{DataEskaintzakBilatu.onEventSelect}"
+                       oncomplete="window.location='Xehetasunak3.xhtml'"/>
+
+                        <p:column>
+                            <f:facet name="header">Titulua</f:facet>
+                            <h:outputText value="#{e.title}"/>
+                        </p:column>
+
+                        <p:column>
+                            <f:facet name="header">Prezioa</f:facet>
+                            <h:outputText value="#{e.price} €"/>
+                        </p:column>
+
+                        <p:column>
+                            <f:facet name="header">Argitaratze data</f:facet>
+                            <h:outputText value="#{e.publicationDate}">
+                                <f:convertDateTime pattern="dd-MM-yyyy"
+                                                   timeZone="Europe/Madrid"/>
+                            </h:outputText>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Saltzailea</f:facet>
+                            <h:outputText value="#{e.seller.email}"/>
+                        </p:column>
+
+
+                    </p:dataTable>
+
+                    <!-- Emaitzarik gabe -->
+                    <h:panelGroup layout="block" styleClass="empty-results"
+                                  rendered="#{empty DataEskaintzakBilatu.eskaintzak}">
+                        <span class="empty-icon">⌕</span>
+                        <h3>Ez dago emaitzarik</h3>
+                        <p>Saiatu beste hitz batekin probatzen.</p>
+                    </h:panelGroup>
+
+                </div>
+
+            </div>
+
+            <!-- Ekintzak -->
+            <div class="card-footer start">
+                <h:button value="← Atzera" outcome="ApplicationLauncher"
+                          styleClass="btn btn-secondary"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+</f:view>
+</ui:composition>
+</html>

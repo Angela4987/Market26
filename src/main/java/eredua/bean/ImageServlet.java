@@ -7,6 +7,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
 @WebServlet("/imagenes/*")
+//Argazkiak kudeatzeko sortutako klasea
 public class ImageServlet extends HttpServlet {
 
     @Override
@@ -20,7 +21,7 @@ public class ImageServlet extends HttpServlet {
         Path base = Paths.get(HibernateDataAccess.basePath).toAbsolutePath().normalize();
         Path file = base.resolve(info.substring(1)).normalize();
 
-        // seguridad: impedir ../ y salirse de la carpeta
+     
         if (!file.startsWith(base) || !Files.isRegularFile(file)) {
             resp.sendError(404);
             return;

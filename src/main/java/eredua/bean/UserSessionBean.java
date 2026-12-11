@@ -21,6 +21,8 @@ import jakarta.inject.Named;
 
 @Named("UserSession")
 @SessionScoped
+//Sesioari dagozkion ekintza guztiak kudeatzeko klasea, 
+//hemendik ateratzen dira sesioaren buruzko datuak beharrezkoak direnean
 public class UserSessionBean implements Serializable{
 	/**
 	 * 
