@@ -11,24 +11,26 @@
 <h:head>
     <title>Market | Hasiera</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <h:outputStylesheet library="css" name="market3.css"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
 </h:head>
 
 <h:body>
 
-    <!--Goiko barra -->
-   <header class="topbar">
-    <div class="topbar-inner">
-        <span class="brand">Market</span>
+    <!-- Goiko barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
 
-        <div class="topbar-actions">
-            <h:button value="Itxi saioa" outcome="ApplicationLauncher"
-                      styleClass="btn btn-ghost"/>
-            <h:button value="👤" outcome="User" title="Nire profila"
-                      styleClass="btn btn-ghost btn-icon"/>
+            <div class="topbar-actions">
+                <h:form>
+                    <h:commandButton value="Itxi saioa" action="#{UserSession.saioaItxi}"
+                                     styleClass="btn btn-ghost"/>
+                </h:form>
+                <h:button value="👤" outcome="User" title="Nire profila"
+                          styleClass="btn btn-ghost btn-icon"/>
+            </div>
         </div>
-    </div>
-</header>
+    </header>
 
     <main class="page">
 
@@ -56,8 +58,8 @@
 
             <h:link outcome="NireEskaintzak" styleClass="action-card">
                 <h:outputText value="≡" styleClass="action-icon"/>
-                <h:outputText value="Nire eskaintzak" styleClass="action-title"/>
-                <h:outputText value="Kudeatu zuk argitaratutakoak." styleClass="action-text"/>
+                <h:outputText value="Kudeatu nire eskaintzak" styleClass="action-title"/>
+                <h:outputText value="Ikusi edo ezabatu zure eskaintzak." styleClass="action-text"/>
                 <h:outputText value="Kudeatu →" styleClass="action-arrow"/>
             </h:link>
 

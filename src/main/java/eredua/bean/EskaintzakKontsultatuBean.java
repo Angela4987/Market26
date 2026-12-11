@@ -58,14 +58,24 @@ public class EskaintzakKontsultatuBean implements Serializable {
 	public void setHautatutakoEskaintza(Sale hautatutakoEskaintza) {
 		this.hautatutakoEskaintza = hautatutakoEskaintza;
 	}
+	
+	public String egoeraText(Integer status) {
+	    switch (status) {
+	        case 0:
+	            return "Berria";
+	        case 1:
+	            return "Oso ona";
+	        case 2:
+	            return "Egokia";
+	        case 3:
+	            return "Oso zaharra";
+	        default:
+	            return "Ezezaguna";
+	    }
+	}
 	public void onEventSelect(SelectEvent event) { 
 		this.hautatutakoEskaintza=(Sale)event.getObject();  
 		// Egia esan, selection="#{login.mota}" atributuarekin ere lortzen da 
 }
 	
-	public String erakutsiXehetasunak(Sale eskaintza) {
-	    this.hautatutakoEskaintza = eskaintza;
-	    return "Xehetasunak?faces-redirect=true";
-	}
-
 }

@@ -11,7 +11,7 @@
 <h:head>
     <title>Market | Eskaintzak Kontsultatu</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <h:outputStylesheet library="css" name="market3.css"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
 </h:head>
 
 <h:body>
@@ -54,37 +54,40 @@
                         <p>Market-eko eskaintzak</p>
                     </div>
 
-                    <h:dataTable value="#{EskaintzakKontsultatu.eskaintzak}" var="e"
+                    <p:dataTable value="#{EskaintzakKontsultatu.eskaintzak}" var="e"
                                  rendered="#{not empty EskaintzakKontsultatu.eskaintzak}"
+                                 selection="#{EskaintzakKontsultatu.hautatutakoEskaintza}"
+								 selectionMode="single"
+								 rowKey="#{e.title}"
                                  styleClass="market-table"
                                  columnClasses="col-title,col-price,col-date,col-action">
+                       <p:ajax event="rowSelect" listener="#{EskaintzakKontsultatu.onEventSelect}"
+                       oncomplete="window.location='Xehetasunak.xhtml'"/>
 
-                        <h:column>
+                        <p:column>
                             <f:facet name="header">Titulua</f:facet>
                             <h:outputText value="#{e.title}"/>
-                        </h:column>
+                        </p:column>
 
-                        <h:column>
+                        <p:column>
                             <f:facet name="header">Prezioa</f:facet>
                             <h:outputText value="#{e.price} €"/>
-                        </h:column>
+                        </p:column>
 
-                        <h:column>
+                        <p:column>
                             <f:facet name="header">Argitaratze data</f:facet>
                             <h:outputText value="#{e.publicationDate}">
                                 <f:convertDateTime pattern="dd-MM-yyyy"
                                                    timeZone="Europe/Madrid"/>
                             </h:outputText>
-                        </h:column>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">Saltzailea</f:facet>
+                            <h:outputText value="#{e.seller.email}"/>
+                        </p:column>
 
-                        <h:column>
-                            <f:facet name="header">Xehetasunak</f:facet>
-                            <h:commandLink value="Xehetasunak →"
-                                           action="#{EskaintzakKontsultatu.erakutsiXehetasunak(e)}"
-                                           styleClass="details-link"/>
-                        </h:column>
 
-                    </h:dataTable>
+                    </p:dataTable>
 
                     <!-- Emaitzarik gabe -->
                     <h:panelGroup layout="block" styleClass="empty-results"

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+<f:view>
+
+<h:head>
+    <title>Market | Xehetasunak</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
+</h:head>
+
+<h:body>
+
+    <!-- Goiko barra -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <span class="brand">Market</span>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <h:form styleClass="card card-wide">
+
+            <!-- Eskaintza fitxa -->
+            <ui:repeat value="#{NireEskaintzak.hautatutakoEskaintza}" var="e">
+
+                <div class="detail">
+
+                    <!-- Argazkia -->
+                    <div class="detail-media">
+                    <h:graphicImage value="/imagenes/#{e.file}"
+                	styleClass="detail-img"
+                	rendered="#{not empty e.file}"/>
+                    <h:outputText value="Argazkirik ez" styleClass="detail-placeholder"
+                                      rendered="#{empty e.file}"/>
+                    </div>
+
+                    <!-- Datuak -->
+                    <div class="detail-info">
+                        <h:outputText value="#{EskaintzakKontsultatu.egoeraText(e.status)}" styleClass="badge"/>
+                        <h1>#{e.title}</h1>
+                        <h:outputText value="#{e.price} €" styleClass="detail-price"/>
+
+                        <p class="detail-desc">#{e.description}</p>
+
+                        <dl class="detail-meta">
+                            <div>
+                                <dt>Argitaratze data</dt>
+                                <dd>
+                                    <h:outputText value="#{e.publicationDate}">
+                                        <f:convertDateTime pattern="dd-MM-yyyy"
+                                                           timeZone="Europe/Madrid"/>
+                                    </h:outputText>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                </div>
+
+            </ui:repeat>
+
+            <!-- Hautatutako eskaintzarik gabe -->
+            <h:panelGroup layout="block" styleClass="card-body"
+                          rendered="#{empty NireEskaintzak.hautatutakoEskaintza}">
+                <div class="empty-results">
+                    <span class="empty-icon">⌕</span>
+                    <h3>Ez dago eskaintzarik hautatuta</h3>
+                    <p>Itzuli zerrendara eta hautatu bat.</p>
+                </div>
+            </h:panelGroup>
+
+            <!-- Ekintzak -->
+            <div class="card-footer start">
+                <h:button value="← Atzera" outcome="NireEskaintzak"
+                          styleClass="btn btn-secondary"/>
+            </div>
+
+        </h:form>
+
+    </main>
+
+</h:body>
+</f:view>
+</ui:composition>
+</html>

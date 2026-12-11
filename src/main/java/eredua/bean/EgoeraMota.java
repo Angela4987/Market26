@@ -8,11 +8,11 @@ public class EgoeraMota {
 	  this.egoeraMota=egoeraMota; 
 	  this.kodea=kodea; 
 	 } 
-	 public String getErabMota() { 
+	 public String getEgoeraMota() { 
 	  return egoeraMota; 
 	 } 
-	 public void setErabMota(String erabMota) { 
-	  this.egoeraMota = erabMota; 
+	 public void setEgoeraMota(String egoeraMota) { 
+	  this.egoeraMota = egoeraMota; 
 	 } 
 	 public int getKodea() { 
 	  return kodea; 

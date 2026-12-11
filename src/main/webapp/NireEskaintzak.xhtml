@@ -11,12 +11,12 @@
 <h:head>
     <title>Market | Nire eskaintzak</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <h:outputStylesheet library="css" name="market3.css"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
 </h:head>
 
 <h:body>
 
-    <!-- Barra superior -->
+    <!-- Goiko barra -->
     <header class="topbar">
         <div class="topbar-inner">
             <span class="brand">Market</span>
@@ -30,7 +30,7 @@
             <!-- Goiburua -->
             <div class="card-header">
                 <h1>Kudeatu zure eskaintzak</h1>
-                <p>Ikusi eta ezabatu zuk argitaratutako eskaintzak.</p>
+                <p>Hautatu eskaintza bat taulan, eta ikusi haren xehetasunak edo ezabatu.</p>
             </div>
 
             <div class="card-body">
@@ -43,24 +43,22 @@
 
                     <p:dataTable value="#{NireEskaintzak.eskaintzak}" var="e"
                                  rendered="#{not empty NireEskaintzak.eskaintzak}"
-                                 styleClass="market-table"
-								 selection="#{NireEskaintzak.hautatutakoEskaintza}"
-								 selectionMode="single"
-								 rowKey="#{e.title}"
-                                 columnClasses="col-title,col-price,col-date">
-                    <p:ajax event="rowSelect" listener="#{NireEskaintzak.onEventSelect}" />
+                                 selection="#{NireEskaintzak.hautatutakoEskaintza}"
+                                 selectionMode="single"
+                                 rowKey="#{e.title}">
+                        <p:ajax event="rowSelect" listener="#{NireEskaintzak.onEventSelect}"/>
 
-                        <p:column>
+                        <p:column styleClass="col-title">
                             <f:facet name="header">Titulua</f:facet>
                             <h:outputText value="#{e.title}"/>
                         </p:column>
 
-                        <p:column>
+                        <p:column styleClass="col-price">
                             <f:facet name="header">Prezioa</f:facet>
                             <h:outputText value="#{e.price} €"/>
                         </p:column>
 
-                        <p:column>
+                        <p:column styleClass="col-date">
                             <f:facet name="header">Argitaratze data</f:facet>
                             <h:outputText value="#{e.publicationDate}">
                                 <f:convertDateTime pattern="dd-MM-yyyy"
@@ -86,10 +84,16 @@
             <div class="card-footer split">
                 <h:button value="← Atzera" outcome="SalerGUI"
                           styleClass="btn btn-secondary"/>
-                <h:commandButton value="Ezabatu"
-                                 action="#{NireEskaintzak.ezabatu}"
-                                 onclick="return confirm('Ziur zaude ezabatu nahi duzula?');"
-                                 styleClass="btn btn-danger"/>
+
+                <div class="footer-group">
+                    <h:commandButton value="Xehetasunak"
+                                     action="#{NireEskaintzak.xehetasunak}"
+                                     styleClass="btn btn-secondary"/>
+                    <h:commandButton value="Ezabatu"
+                                     action="#{NireEskaintzak.ezabatu}"
+                                     onclick="return confirm('Ziur zaude ezabatu nahi duzula?');"
+                                     styleClass="btn btn-danger"/>
+                </div>
             </div>
 
         </h:form>

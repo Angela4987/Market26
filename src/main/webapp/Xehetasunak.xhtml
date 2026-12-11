@@ -11,7 +11,7 @@
 <h:head>
     <title>Market | Xehetasunak</title>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <h:outputStylesheet library="css" name="market3.css"/>
+    <h:outputStylesheet library="css" name="market4.css"/>
 </h:head>
 
 <h:body>
@@ -43,7 +43,7 @@
 
                     <!-- Datuak -->
                     <div class="detail-info">
-                        <h:outputText value="#{e.status}" styleClass="badge"/>
+                        <h:outputText value="#{EskaintzakKontsultatu.egoeraText(e.status)}" styleClass="badge"/>
                         <h1>#{e.title}</h1>
                         <h:outputText value="#{e.price} €" styleClass="detail-price"/>
 

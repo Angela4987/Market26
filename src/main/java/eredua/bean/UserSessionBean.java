@@ -183,6 +183,14 @@ public class UserSessionBean implements Serializable{
 		 return "ApplicationLauncher?faces-redirect=true";
 	}
 	
+	public String saioaItxi() {
+		    FacesContext.getCurrentInstance()
+		                .getExternalContext()
+		                .invalidateSession();
+
+		    return "ApplicationLauncher?faces-redirect=true";
+		}
+	
 
 	
 

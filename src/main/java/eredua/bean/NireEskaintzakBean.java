@@ -8,12 +8,13 @@ import org.primefaces.event.SelectEvent;
 import businessLogic.BLFacade;
 import domain.Sale;
 import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("NireEskaintzak")
-@ViewScoped
+@SessionScoped
 public class NireEskaintzakBean implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -74,6 +75,13 @@ public class NireEskaintzakBean implements Serializable {
 		this.hautatutakoEskaintza=(Sale)event.getObject();  
 		
 	}	
+	
+	public String xehetasunak() {
+		if (hautatutakoEskaintza != null) {
+			return "NireXehetasunak?faces-redirect=true";
+		}
+		return null;
+	}
 		public void ezabatu() {
 		if(hautatutakoEskaintza!=null) {
 			us.removeSellerSale(hautatutakoEskaintza.getTitle(), hautatutakoEskaintza.getDescription());

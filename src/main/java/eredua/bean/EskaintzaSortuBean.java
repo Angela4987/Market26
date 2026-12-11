@@ -163,7 +163,7 @@ public class EskaintzaSortuBean implements Serializable {
 
 	public static EgoeraMota getObject(String mota) { 
 		for (EgoeraMota m: egoerak){ 
-		if (mota.equals(m.getErabMota()))  
+		if (mota.equals(m.getEgoeraMota()))  
 		return m;} 
 		return null; } 
 }
