@@ -39,6 +39,9 @@ public class UserSessionBean implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	public String getIzena() {
+		if (seller==null) {
+			return izena;
+		}
 		return seller.getName();
 	}
 

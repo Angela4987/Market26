@@ -37,7 +37,6 @@ public class DataEskaintzakBilatuBean implements Serializable {
 		List<Sale> esk = facadeBL.getSales("");
 		eskaintzak = new ArrayList<>();
 		for (Sale e: esk) {
-			System.out.println(e.getPublicationDate());
 			if (e.getPublicationDate().getYear() == data.getYear() && e.getPublicationDate().getMonth() == data.getMonth() && e.getPublicationDate().getDay() == data.getDay()) {
 				eskaintzak.add(e);
 			}
